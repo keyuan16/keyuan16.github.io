@@ -34,10 +34,17 @@ footer {border-top:1px solid var(--line)}
 @media(max-width:760px){
   header,nav,.links,footer {gap:14px; font-size:13px}
   article,section {grid-template-columns:1fr; padding:32px 0; gap:22px}
-  svg {max-width:375px; margin:auto}
+  svg {max-width:335px; margin:auto}
   h2 {font-size:32px}
   .intro {font-size:17px}
 }
+body {background-color:#f8f4ea; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.085' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:no-preference){
+  .glance {animation:look 4.8s steps(6) 1}
+  .bloom {animation:turn 4.8s steps(36) 1}
+}
+@keyframes look {0%,22%,90%,100%{transform:translateX(0)} 30%,78%{transform:translateX(-24px)}}
+@keyframes turn {to{transform:rotate(46.9565deg)}}
 </style>
 </head>
 <body>
@@ -58,33 +65,54 @@ footer {border-top:1px solid var(--line)}
 <a href="https://orcid.org/0009-0008-8100-4295">ORCID ↗</a>
 </div>
 </div>
-<svg viewBox="0 0 420 310" role="img" aria-labelledby="diagram">
-<title id="diagram">Visual token pruning example. Four patches containing the sun are kept from a six by six image grid.</title>
+<svg viewBox="0 0 460 360" aria-hidden="true">
 <defs>
-<g id="scene">
-<rect width="216" height="216" fill="#eee2ca"/>
-<circle cx="144" cy="72" r="30" fill="#bc4933"/>
-<path fill="#d3b695" d="M0 104L48 58 110 124 163 107 216 74V216H0Z"/>
-<path fill="#fff6e4" d="M22 83L48 58 78 90 52 78 44 84 39 76Z"/>
-<path fill="#967566" d="M0 149L65 100 117 147 186 112 216 129V216H0Z"/>
-<path fill="#484743" d="M0 132L84 173 148 151 216 169V216H0Z"/>
-<path fill="#efd7b8" d="M113 163Q57 180 112 189T86 216H148Q180 201 124 189T113 163"/>
-</g>
+<filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency=".065" numOctaves="3" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+</filter>
 </defs>
-<g font-family="monospace" fill="#883324" font-size="14">
-<text x="29" y="25">Where is the sun?</text>
-<g transform="translate(30 45)">
-<use href="#scene"/>
-<path stroke="#faf9f4" stroke-width="2.5" d="M36 0V216M72 0V216M108 0V216M144 0V216M180 0V216M0 36H216M0 72H216M0 108H216M0 144H216M0 180H216"/>
-<rect x="108" y="36" width="72" height="72" fill="none" stroke="currentColor" stroke-width="2"/>
+<g filter="url(#ink)" fill="#292722">
+<g transform="translate(236 179) rotate(-11)">
+<path d="M-159 1Q-2 -156 162 3Q-10 154 -159 1" fill="#fffaf0"/>
+<path d="M-162 3Q-35 -147 110 -46Q145 -22 163 4Q-3 -132 -157 8Z"/>
+<path d="M-157 0Q-13 143 164 0Q6 166 -157 0"/>
+<g class="glance">
+<g class="bloom" fill="#ce5c36">
+<path transform="rotate(0)" d="M-3 -14 L-5 -42 l6 -2 L4 -12Z"/>
+<path transform="rotate(15.652173913043478)" d="M-3 -14 L-6 -49 l7 -2 L4 -12Z"/>
+<path transform="rotate(31.304347826086957)" d="M-3 -14 L-7 -42 l8 -2 L4 -12Z"/>
+<path transform="rotate(46.95652173913044)" d="M-3 -14 L-5 -49 l9 -2 L4 -12Z"/>
+<path transform="rotate(62.608695652173914)" d="M-3 -14 L-6 -42 l10 -2 L4 -12Z"/>
+<path transform="rotate(78.26086956521739)" d="M-3 -14 L-7 -49 l11 -2 L4 -12Z"/>
+<path transform="rotate(93.91304347826087)" d="M-3 -14 L-5 -42 l6 -2 L4 -12Z"/>
+<path transform="rotate(109.56521739130434)" d="M-3 -14 L-6 -49 l7 -2 L4 -12Z"/>
+<path transform="rotate(125.21739130434783)" d="M-3 -14 L-7 -42 l8 -2 L4 -12Z"/>
+<path transform="rotate(140.8695652173913)" d="M-3 -14 L-5 -49 l9 -2 L4 -12Z"/>
+<path transform="rotate(156.52173913043478)" d="M-3 -14 L-6 -42 l10 -2 L4 -12Z"/>
+<path transform="rotate(172.17391304347825)" d="M-3 -14 L-7 -49 l11 -2 L4 -12Z"/>
+<path transform="rotate(187.82608695652175)" d="M-3 -14 L-5 -42 l6 -2 L4 -12Z"/>
+<path transform="rotate(203.47826086956522)" d="M-3 -14 L-6 -49 l7 -2 L4 -12Z"/>
+<path transform="rotate(219.1304347826087)" d="M-3 -14 L-7 -42 l8 -2 L4 -12Z"/>
+<path transform="rotate(234.7826086956522)" d="M-3 -14 L-5 -49 l9 -2 L4 -12Z"/>
+<path transform="rotate(250.43478260869566)" d="M-3 -14 L-6 -42 l10 -2 L4 -12Z"/>
+<path transform="rotate(266.0869565217391)" d="M-3 -14 L-7 -49 l11 -2 L4 -12Z"/>
+<path transform="rotate(281.7391304347826)" d="M-3 -14 L-5 -42 l6 -2 L4 -12Z"/>
+<path transform="rotate(297.39130434782606)" d="M-3 -14 L-6 -49 l7 -2 L4 -12Z"/>
+<path transform="rotate(313.04347826086956)" d="M-3 -14 L-7 -42 l8 -2 L4 -12Z"/>
+<path transform="rotate(328.69565217391306)" d="M-3 -14 L-5 -49 l9 -2 L4 -12Z"/>
+<path transform="rotate(344.3478260869565)" d="M-3 -14 L-6 -42 l10 -2 L4 -12Z"/>
+<circle r="22"/>
 </g>
-<path d="M210 81C277 81 264 107 308 107M210 153C270 153 264 199 308 199" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
-<svg x="308" y="107" width="44" height="44" viewBox="108 36 36 36" overflow="hidden"><use href="#scene"/></svg>
-<svg x="356" y="107" width="44" height="44" viewBox="144 36 36 36" overflow="hidden"><use href="#scene"/></svg>
-<svg x="308" y="155" width="44" height="44" viewBox="108 72 36 36" overflow="hidden"><use href="#scene"/></svg>
-<svg x="356" y="155" width="44" height="44" viewBox="144 72 36 36" overflow="hidden"><use href="#scene"/></svg>
-<text x="138" y="288" text-anchor="middle">36 visual tokens</text>
-<text x="354" y="288" text-anchor="middle">4 retained</text>
+<ellipse rx="14" ry="19"/>
+<circle cx="5" cy="-8" r="4" fill="#fffaf0"/>
+</g>
+<path d="M-104 -56l-23 -36 7 -4 20 37M-53 -82l-8 -41 8 -1 5 42M3 -90l6 -43 7 2 -8 41M61 -78l17 -38 7 4 -20 37M112 -51l30 -29 5 6 -33 27"/>
+<path d="M-83 61l-20 29 6 3 18 -30M-26 81l-6 30 7 1 3 -31M38 79l9 30 7 -3 -11 -29M94 60l23 25 4 -5 -24 -23"/>
+</g>
+<path fill="#ce5c36" d="M75 51Q76 81 101 80Q76 85 73 110Q70 86 45 84Q71 80 75 51M384 211Q389 244 417 244Q387 249 385 282Q381 248 351 247Q382 242 384 211"/>
+<path d="M369 58q14 -12 9 5q-11 9 -9 -5M57 247q15 -11 10 6q-14 8 -10 -6M340 300q10 -10 8 4q-10 6 -8 -4"/>
+<path d="M99 134Q-23 157 50 185L49 189Q-35 158 99 134M371 183Q493 151 410 128L411 123Q507 152 371 183"/>
 </g>
 </svg>
 </article>
