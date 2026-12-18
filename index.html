@@ -16,7 +16,7 @@ header {border-bottom:1px solid var(--line)}
 header a {text-decoration:none}
 .logo {font:bold 27px Georgia; letter-spacing:-2px}
 b,.links,small {color:var(--red)}
-article {display:grid; grid-template-columns:56% 44%; align-items:center; padding:66px 0}
+
 small {font: bold 12px monospace; letter-spacing:1.6px}
 h1,h2 {font:normal 36px Georgia,serif; letter-spacing:-.04em; margin:0}
 h1 {font-size:clamp(72px,8vw,106px); display:inline-block; margin:10px 14px 10px 0}
@@ -44,18 +44,29 @@ article>div {max-width:min(44vw,610px); margin:auto}
 h1 {display:block; font-size:clamp(80px,10vw,154px); margin:12px 0 0; line-height:1.06; letter-spacing:-.065em}
 .intro {font:normal clamp(21px,2vw,28px)/1.32 Georgia,serif; color:var(--ink); margin:22px auto 16px}
 .links {justify-content:center}
-canvas {position:absolute; width:100vw; left:50%; transform:translateX(-50%); height:100%; top:0; pointer-events:none; z-index:-1}
+canvas {position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
+  mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.6) 15%,rgba(0,0,0,.055) 31% 69%,rgba(0,0,0,.6) 85%,#000);
+  transition:opacity .6s}
+body.reading canvas {opacity:.2}
+body.reading button {opacity:.8}
+#research h3 {font:normal clamp(25px,2.4vw,34px)/1.2 Georgia,serif; letter-spacing:-.025em; margin:6px 0}
+#research p {max-width:62ch}
+#research .row {display:block}
+#research .row + p + .row {margin-top:32px; padding-top:28px}
+section {scroll-margin-top:20px}
 html {overflow-x:clip}
-button {position:absolute; bottom:18px; right:0; border:1px solid #b8afa3; background:#f8f4ea; border-radius:50%; width:36px; height:36px; cursor:pointer; color:var(--ink)}
+button {position:fixed; z-index:2; bottom:18px; right:1%; border:1px solid #b8afa3; background:#f8f4ea; border-radius:50%; width:36px; height:36px; cursor:pointer; color:var(--ink)}
 button:hover {border-color:var(--red); color:var(--red)}
 section {padding:54px 0; grid-template-columns:36% 1fr}
 h2 {font-size:clamp(36px,4vw,54px)}
 @media(max-width:760px){
-  article {padding:44px 0 min(91vw,410px)}
+  article {padding:44px 0 70px}
   article>div {max-width:540px}
   section {grid-template-columns:1fr; padding:34px 0}
-  canvas {top:auto; bottom:0; height:min(91vw,410px)}
-  button {right:calc(50% - 18px)}
+  canvas {mask-image:linear-gradient(90deg,#0006,#0002 13% 87%,#0006)}
+  body.reading canvas {opacity:.65}
+  footer {padding-right:42px}
+  button {right:8px; bottom:10px}
 }
 </style>
 </head>
@@ -67,10 +78,10 @@ h2 {font-size:clamp(36px,4vw,54px)}
 <main>
 <article>
 <div>
-<small>PHD STUDENT · UESTC</small>
+<small>PhD STUDENT · UESTC</small>
 <div><h1>Tao Tian</h1><span>he/him</span></div>
-<p class="intro">I study how to make multimodal large language models more efficient. My research focuses on token pruning and adaptive computation for vision-language models.</p>
-<p>I’m a PhD student in the Laboratory of Intelligent Collaborative Computing at the University of Electronic Science and Technology of China, advised by Ke Qin.</p>
+<p class="intro">I study how multimodal models can see more while computing less.</p>
+<p>I work with Ke Qin at the Laboratory of Intelligent Collaborative Computing, University of Electronic Science and Technology of China.</p>
 <div class="links">
 <a href="mailto:taotian@std.uestc.edu.cn">Email ↗</a>
 <a href="https://github.com/keyuan16">GitHub ↗</a>
@@ -87,42 +98,31 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reduced.matches, elapsed = 0, last = 0, frame;
 const {sin, cos, PI} = Math;
 
-// Follow a wandering line from the edge inward, varying nib pressure along its arc.
-function drawLine(t, size, color, weight, phase) {
-  let previous;
-  ctx.strokeStyle = color;
-  ctx.lineCap = 'round';
-  for (let i=0; i<=680; i++) {
-    const u = i/680, a = u*PI*2;
-    const envelope = sin(PI*u)**0.8;
-    const wave = a*(2.4 + .85*sin(t*.53)) + t;
-    const curl = a*4 + 1.6*cos(a+t*.71) + t*.64;
-    const rough = .003*sin(83*a+phase) + .002*cos(127*a);
-    const x = size*(-.18 + envelope*(.82 + .37*cos(wave) + .24*sin(curl+phase) + rough));
-    const y = size*((u-.5)*1.66 + envelope*(.39*sin(wave) + .32*cos(curl) + .12*sin(a*6+t) + rough));
-    if (previous) {
-      ctx.lineWidth = weight*(.61 + .28*sin(a*5+t) + .1*cos(a*13) + .065*sin(91*a));
-      ctx.beginPath();
-      ctx.moveTo(...previous);
-      ctx.lineTo(x,y);
-      ctx.stroke();
-    }
-    previous = [x,y];
+// Draw a tapered brush stroke along a slowly changing wave.
+function sweep(w,h,t,reverse,color,weight) {
+  const points = [];
+  const n = Math.ceil(w/4);
+  for (let i=0;i<=n;i++) {
+    const u=i/n;
+    const a=2*PI*u;
+    const y=h*(.51+.29*sin(a*.89+t)+.11*cos(a*1.6-t*.72)+.06*sin(t*.83));
+    const radius=weight*(.57+.43*cos(a*1.7+t))+.35;
+    points.push([u*w,reverse?h-y:y,radius]);
   }
+  ctx.beginPath();
+  for (const [x,y,r] of points) ctx.lineTo(x,y-r);
+  for (const [x,y,r] of points.reverse()) ctx.lineTo(x,y+r);
+  ctx.closePath();
+  ctx.fillStyle=color;
+  ctx.fill();
 }
 function paint() {
   const w=canvas.clientWidth, h=canvas.clientHeight;
-  const mobile=w<=760, size=mobile ? Math.min(w*.43,195) : Math.min(w*.195, h*.49);
+  const t=elapsed*.18;
   ctx.clearRect(0,0,w,h);
-  for (let side=0; side<2; side++) {
-    ctx.save();
-    ctx.translate(side*w, h*(mobile ? .48 : side ? .48 : .53));
-    ctx.scale(side ? -1 : 1,1);
-    const t=elapsed*.55+side*3.8;
-    drawLine(t,size,side?'#cb522c':'#282723',size*.032,side);
-    drawLine(t+.45,size*.93,side?'#302923':'#c45231',size*.009,side+.3);
-    ctx.restore();
-  }
+  const scale=Math.min(w/1150,1.4);
+  sweep(w,h,t,false,'#c6542e',5*scale);
+  sweep(w,h,t+.36,true,'#464238',2.4*scale);
 }
 function resize() {
   const scale=Math.min(devicePixelRatio,2);
@@ -132,7 +132,7 @@ function resize() {
   paint();
 }
 function tick(now) {
-  if (now-last>=50) {
+  if (now-last>=15) {
     elapsed+=Math.min(now-last,100)/1000;
     last=now;
     paint();
@@ -149,6 +149,11 @@ function setPaused(value) {
 toggle.hidden=false;
 toggle.onclick=()=>setPaused(!paused);
 reduced.onchange=()=>setPaused(reduced.matches);
+function updateContrast() {
+  document.body.classList.toggle('reading',scrollY>100);
+}
+updateContrast();
+addEventListener('scroll', updateContrast, {passive:true});
 new ResizeObserver(resize).observe(canvas);
 setPaused(paused);
 </script>
@@ -156,10 +161,10 @@ setPaused(paused);
 <section id="research">
 <h2>Research</h2>
 <div>
-<div class="row"><h3>Multimodal large language models</h3></div>
-<p>I’m interested in how vision-language models combine visual information with text.</p>
-<div class="row"><h3>Efficient inference</h3></div>
-<p>Which visual tokens does a model need to answer a question? I explore token pruning, adaptive computation and model compression.</p>
+<div class="row"><small>01 / MULTIMODAL LEARNING</small><h3>Learning where to look</h3></div>
+<p>Reading a street sign and tracing a route through the same photograph demand different kinds of attention. I want to build vision-language models that let the question guide their gaze, moving from a broad view of a scene to the tiny clue that changes the answer.</p>
+<div class="row"><small>02 / EFFICIENT INFERENCE</small><h3>Computation that adapts to the task</h3></div>
+<p>My goal is to make high-resolution visual reasoning practical on everyday devices. I study token pruning, model compression and adaptive inference with a specific challenge in mind. Can a model spend less on a routine question and reinvest that computation when the answer hinges on a few pixels?</p>
 </div>
 </section>
 <section id="education">
@@ -180,3 +185,4 @@ setPaused(paused);
 <footer>© 2026 Tao Tian<a href="#">Back to top ↑</a></footer>
 </body>
 </html>
+
