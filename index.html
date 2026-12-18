@@ -6,165 +6,46 @@
 <title>Tao Tian | Multimodal AI · UESTC</title>
 <meta name="description" content="Tao Tian, PhD student at UESTC studying efficient inference for multimodal large language models.">
 <style>
-* {box-sizing:border-box}
-body {--ink:#252322; --red:#9b392c; --line:#d8d4ca; margin:auto; width:min(88%,1060px); background:#faf9f4; color:var(--ink); font:16px/1.6 Arial,sans-serif}
-a {color:inherit; text-underline-offset:5px}
-a:hover {color:var(--red); text-decoration:underline}
-header,nav,footer,.links {display:flex; align-items:center; gap:26px; flex-wrap:wrap}
-header,footer {justify-content:space-between; padding:23px 0; font-size:14px}
-header {border-bottom:1px solid var(--line)}
-header a {text-decoration:none}
-.logo {font:bold 27px Georgia; letter-spacing:-2px}
-b,.links,small {color:var(--red)}
-
-small {font: bold 12px monospace; letter-spacing:1.6px}
-h1,h2 {font:normal 36px Georgia,serif; letter-spacing:-.04em; margin:0}
-h1 {font-size:clamp(72px,8vw,106px); display:inline-block; margin:10px 14px 10px 0}
-span,time,footer {color:#68635d; font-size:14px}
-p {margin:10px 0; color:#504d49}
-.intro {font-size:18px; max-width:55ch}
-.links {margin-top:26px; font-weight:bold; font-size:15px}
-
-section {display:grid; grid-template-columns:31% 1fr; border-top:1px solid var(--line); padding:40px 0}
-h3 {margin:0; font-size:19px; font-weight:600}
-.row {display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 16px}
-.row:not(:first-child) {border-top:1px solid var(--line); padding-top:20px; margin-top:20px}
-section p {margin:5px 0 0}
-footer {border-top:1px solid var(--line)}
-@media(max-width:760px){
-  header,nav,.links,footer {gap:14px; font-size:13px}
-  article,section {grid-template-columns:1fr; padding:32px 0; gap:22px}
-
-  h2 {font-size:32px}
-  .intro {font-size:17px}
-}
-body {background-color:#f8f4ea; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.085' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
-article {position:relative; display:block; padding:clamp(72px,10vh,128px) 0; text-align:center}
-article>div {max-width:min(44vw,610px); margin:auto}
-h1 {display:block; font-size:clamp(80px,10vw,154px); margin:12px 0 0; line-height:1.06; letter-spacing:-.065em}
-.intro {font:normal clamp(21px,2vw,28px)/1.32 Georgia,serif; color:var(--ink); margin:22px auto 16px}
-.links {justify-content:center}
-canvas {position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
-  mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.6) 15%,rgba(0,0,0,.055) 31% 69%,rgba(0,0,0,.6) 85%,#000);
-  transition:opacity .6s}
-body.reading canvas {opacity:.2}
-body.reading button {opacity:.8}
-#research h3 {font:normal clamp(25px,2.4vw,34px)/1.2 Georgia,serif; letter-spacing:-.025em; margin:6px 0}
-#research p {max-width:62ch}
-#research .row {display:block}
-#research .row + p + .row {margin-top:32px; padding-top:28px}
-section {scroll-margin-top:20px}
-html {overflow-x:clip}
-button {position:fixed; z-index:2; bottom:18px; right:1%; border:1px solid #b8afa3; background:#f8f4ea; border-radius:50%; width:36px; height:36px; cursor:pointer; color:var(--ink)}
-button:hover {border-color:var(--red); color:var(--red)}
-section {padding:54px 0; grid-template-columns:36% 1fr}
-h2 {font-size:clamp(36px,4vw,54px)}
-@media(max-width:760px){
-  article {padding:44px 0 70px}
-  article>div {max-width:540px}
-  section {grid-template-columns:1fr; padding:34px 0}
-  canvas {mask-image:linear-gradient(90deg,#0006,#0002 13% 87%,#0006)}
-  body.reading canvas {opacity:.65}
-  footer {padding-right:42px}
-  button {right:8px; bottom:10px}
+body {max-width:740px; margin:0 auto; padding:64px 6% 28px; font:16px/1.65 system-ui,sans-serif; color:#303842; background:white}
+h1,h2,h3 {color:#17212b; line-height:1.3; margin:0}
+h1 {display:inline; font-size:42px; letter-spacing:-1px; margin-right:12px}
+h2 {font-size:23px; margin-bottom:18px}
+h3 {font-size:17px; font-weight:600}
+p {margin:6px 0 0}
+header p {margin-top:14px}
+a {color:#195b98; text-underline-offset:3px}
+a:hover {color:#10365b}
+span,footer {color:#586574; font-size:14px}
+.links,.row,footer {display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 20px}
+.row,footer {justify-content:space-between}
+.links,.row:not(:first-child) {margin-top:20px}
+section,footer {border-top:1px solid #dde2e7; margin-top:32px; padding-top:26px}
+@media(max-width:600px){
+  body {padding-top:32px}
+  h1 {font-size:36px}
+  .row span {width:100%}
 }
 </style>
 </head>
 <body>
-<header>
-<a class="logo" href="https://keyuan16.github.io" aria-label="Tao Tian homepage">TT<b>.</b></a>
-<nav><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-</header>
 <main>
-<article>
-<div>
-<small>PhD STUDENT · UESTC</small>
+<header>
 <div><h1>Tao Tian</h1><span>he/him</span></div>
-<p class="intro">I study how multimodal models can see more while computing less.</p>
-<p>I work with Ke Qin at the Laboratory of Intelligent Collaborative Computing, University of Electronic Science and Technology of China.</p>
+<p>I’m a PhD student in the Laboratory of Intelligent Collaborative Computing at the University of Electronic Science and Technology of China, advised by Ke Qin.</p>
+<p>My research focuses on multimodal large language models, efficient inference, and token pruning for vision-language systems.</p>
 <div class="links">
-<a href="mailto:taotian@std.uestc.edu.cn">Email ↗</a>
-<a href="https://github.com/keyuan16">GitHub ↗</a>
-<a href="https://orcid.org/0009-0008-8100-4295">ORCID ↗</a>
+<a href="mailto:taotian@std.uestc.edu.cn">taotian@std.uestc.edu.cn</a>
+<a href="https://github.com/keyuan16">GitHub</a>
+<a href="https://orcid.org/0009-0008-8100-4295">ORCID</a>
 </div>
-</div>
-<canvas aria-hidden="true"></canvas>
-<button type="button" aria-label="Pause animation" hidden>Ⅱ</button>
-<script>
-const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
-const toggle = document.querySelector('button');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduced.matches, elapsed = 0, last = 0, frame;
-const {sin, cos, PI} = Math;
-
-// Draw a tapered brush stroke along a slowly changing wave.
-function sweep(w,h,t,reverse,color,weight) {
-  const points = [];
-  const n = Math.ceil(w/4);
-  for (let i=0;i<=n;i++) {
-    const u=i/n;
-    const a=2*PI*u;
-    const y=h*(.51+.29*sin(a*.89+t)+.11*cos(a*1.6-t*.72)+.06*sin(t*.83));
-    const radius=weight*(.57+.43*cos(a*1.7+t))+.35;
-    points.push([u*w,reverse?h-y:y,radius]);
-  }
-  ctx.beginPath();
-  for (const [x,y,r] of points) ctx.lineTo(x,y-r);
-  for (const [x,y,r] of points.reverse()) ctx.lineTo(x,y+r);
-  ctx.closePath();
-  ctx.fillStyle=color;
-  ctx.fill();
-}
-function paint() {
-  const w=canvas.clientWidth, h=canvas.clientHeight;
-  const t=elapsed*.18;
-  ctx.clearRect(0,0,w,h);
-  const scale=Math.min(w/1150,1.4);
-  sweep(w,h,t,false,'#c6542e',5*scale);
-  sweep(w,h,t+.36,true,'#464238',2.4*scale);
-}
-function resize() {
-  const scale=Math.min(devicePixelRatio,2);
-  canvas.width=canvas.clientWidth*scale;
-  canvas.height=canvas.clientHeight*scale;
-  ctx.scale(scale,scale);
-  paint();
-}
-function tick(now) {
-  if (now-last>=15) {
-    elapsed+=Math.min(now-last,100)/1000;
-    last=now;
-    paint();
-  }
-  frame=requestAnimationFrame(tick);
-}
-function setPaused(value) {
-  paused=value;
-  cancelAnimationFrame(frame);
-  toggle.textContent=paused?'▶':'Ⅱ';
-  toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');
-  if (!paused) frame=requestAnimationFrame(tick);
-}
-toggle.hidden=false;
-toggle.onclick=()=>setPaused(!paused);
-reduced.onchange=()=>setPaused(reduced.matches);
-function updateContrast() {
-  document.body.classList.toggle('reading',scrollY>100);
-}
-updateContrast();
-addEventListener('scroll', updateContrast, {passive:true});
-new ResizeObserver(resize).observe(canvas);
-setPaused(paused);
-</script>
-</article>
+</header>
 <section id="research">
 <h2>Research</h2>
 <div>
-<div class="row"><small>01 / MULTIMODAL LEARNING</small><h3>Learning where to look</h3></div>
-<p>Reading a street sign and tracing a route through the same photograph demand different kinds of attention. I want to build vision-language models that let the question guide their gaze, moving from a broad view of a scene to the tiny clue that changes the answer.</p>
-<div class="row"><small>02 / EFFICIENT INFERENCE</small><h3>Computation that adapts to the task</h3></div>
-<p>My goal is to make high-resolution visual reasoning practical on everyday devices. I study token pruning, model compression and adaptive inference with a specific challenge in mind. Can a model spend less on a routine question and reinvest that computation when the answer hinges on a few pixels?</p>
+<div class="row"><h3>Multimodal large language models</h3></div>
+<p>I’m interested in how vision-language models combine visual information with text.</p>
+<div class="row"><h3>Efficient inference</h3></div>
+<p>Which visual tokens does a model need to answer a question? I explore token pruning, adaptive computation and model compression.</p>
 </div>
 </section>
 <section id="education">
@@ -178,11 +59,9 @@ setPaused(paused);
 </section>
 <section id="contact">
 <h2>Contact</h2>
-<div>I'm open to research discussions and academic collaborations.<br>
-<a href="mailto:taotian@std.uestc.edu.cn">taotian@std.uestc.edu.cn</a></div>
+<div>I'm open to research discussions and academic collaborations. Reach me by <a href="mailto:taotian@std.uestc.edu.cn">email</a>.</div>
 </section>
 </main>
 <footer>© 2026 Tao Tian<a href="#">Back to top ↑</a></footer>
 </body>
 </html>
-
